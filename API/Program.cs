@@ -79,8 +79,11 @@ builder.Services.AddCors(options =>
               .WithOrigins(
                     "http://localhost:3000",
                     "https://localhost:3000",
+                    "https://reactivites-zeta.vercel.app",
+                    "https://www.reactivites-zeta.vercel.app",
                     "https://reactivites-git-main-kaizerpk-2810s-projects.vercel.app/",
-                    "https://reactivites-renv6foml-kaizerpk-2810s-projects.vercel.app",
+                    "https://reactivites-renv6foml-kaizerpk-2810s-projects.vercel.app/",
+                    "https://lubanzi-chilldrop.vercel.app",
                     "https://www.lubanzichilldrop.co.za",
                      "https://lubanzichilldrop.co.za"); // Update this to match your React app's URL
     });
