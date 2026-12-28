@@ -79,7 +79,7 @@ builder.Services.AddCors(options =>
               .WithOrigins(
                     "http://localhost:3000",
                     "https://localhost:3000",
-                    "https://reactivites-renv6foml-kaizerpk-2810s-projects.vercel.app/"); // Update this to match your React app's URL
+                    "https://reactivites-renv6foml-kaizerpk-2810s-projects.vercel.app"); // Update this to match your React app's URL
     });
 });
 
