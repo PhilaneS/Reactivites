@@ -13,6 +13,11 @@ export default function VerifyEmail() {
     const hasRun = useRef(false);
 
     useEffect(() => {
+
+        if (!userId || !code) {
+            setStatus('failed');
+            return;
+        }
         if (code && userId && !hasRun.current) {
             hasRun.current = true;
             verifyEmail.mutateAsync({ userId, code })

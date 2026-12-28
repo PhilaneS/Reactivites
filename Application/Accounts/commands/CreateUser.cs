@@ -1,8 +1,10 @@
+using System.Text;
 using Application.Interfaces;
 using Application.Profiles.Dtos;
 using Domain;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Configuration;
 
 namespace Application.Accounts.Commands
@@ -32,13 +34,9 @@ namespace Application.Accounts.Commands
 
                 var token = await userManager
                             .GenerateEmailConfirmationTokenAsync(user);
-
-                var confirmEmailUrl = $"{config["ClientAppUrl"]}/confirm-email?userId={Uri.EscapeDataString(user.Id)}&code={Uri.EscapeDataString(token)}";
-
-                //Temporarily commented out the email sending functionality for testing purposes and just verify the confirmation
-                
-                await userManager.ConfirmEmailAsync(user,token);  
-                
+                var encodedToken = WebEncoders
+                .Base64UrlEncode(Encoding.UTF8.GetBytes(token));
+                var confirmEmailUrl = $"{config["ClientAppUrl"]?.TrimEnd('/')}/confirm-email?userId={Uri.EscapeDataString(user.Id)}&code={Uri.EscapeDataString(encodedToken)}";
 
                 await emailService.SendConfirmationEmailAsync(user.Email, user.DisplayName, confirmEmailUrl, cancellationToken);
 

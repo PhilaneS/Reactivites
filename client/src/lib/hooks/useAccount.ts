@@ -40,15 +40,17 @@ export default function useAccount() {
     });
     const verifyEmail = useMutation({
         mutationFn: async ({ userId, code }: { userId: string, code: string }) => {
-
-            await aget.get(`/account/confirm-email?userId=${userId}&code=${code}`);
+            await aget.post('/account/confirm-email', {
+                userId,
+                code
+            });
         }
     });
 
     const resendConfirmationEmail = useMutation({
-        mutationFn: async ({ email, userId }: { email?: string, userId?: string | null }) => {
-            await aget.get(`/account/confirm-email`, {
-                params: { email, userId }
+        mutationFn: async ({ email }: { email?: string }) => {
+            await aget.post('/resendConfirmationEmail', {
+                email
             });
         },
         onSuccess: () => {

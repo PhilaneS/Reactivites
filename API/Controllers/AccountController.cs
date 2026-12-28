@@ -34,7 +34,7 @@ namespace API.DTOs
         [HttpGet("user-info")]
         public async Task<ActionResult> GetUserInfor()
         {
-            if (User.Identity?.IsAuthenticated == false) return NoContent();
+            if (User.Identity?.IsAuthenticated != true) return NoContent();
 
             var user = await signInManager.UserManager.GetUserAsync(User);
 

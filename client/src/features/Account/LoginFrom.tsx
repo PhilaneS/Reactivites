@@ -36,6 +36,7 @@ export default function LoginFrom() {
                 navigate(location.state?.from || '/activities');
             },
             onError: (error => {
+                console.log(error);
                 if (error.message === 'NotAllowed') {
                     setNotVerified(true);
                 }

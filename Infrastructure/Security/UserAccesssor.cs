@@ -34,6 +34,7 @@ namespace Infrastructure.Security
                .FirstOrDefaultAsync(x => x.Id == userId)
                    ?? throw new UnauthorizedAccessException("No user logged in");
 
+       
         }
     }
 }

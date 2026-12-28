@@ -1,7 +1,9 @@
+using System.Text;
 using Application.Core;
 using Domain;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.WebUtilities;
 
 namespace Application.Accounts.commands
 {
@@ -45,14 +47,16 @@ namespace Application.Accounts.commands
 
                 if (user.EmailConfirmed)
                 {
-                    return Result<Unit>.Failure(
-                        "Email is already confirmed",
-                        400);
+                    return Result<Unit>.Success(Unit.Value);
                 }
+
+                var decodedCode = Encoding.UTF8.GetString(
+                    WebEncoders.Base64UrlDecode(request.Code)
+);
 
                 var result = await userManager.ConfirmEmailAsync(
                     user,
-                    request.Code);
+                    decodedCode);
                 if (!result.Succeeded)
                 {
                     var errors = string.Join(
