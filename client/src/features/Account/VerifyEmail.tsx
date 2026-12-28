@@ -14,10 +14,10 @@ export default function VerifyEmail() {
 
     useEffect(() => {
 
-        if (!userId || !code) {
-            setStatus('failed');
-            return;
-        }
+        // if (!userId || !code) {
+        //     setStatus('failed');
+        //     return;
+        // }
         if (code && userId && !hasRun.current) {
             hasRun.current = true;
             verifyEmail.mutateAsync({ userId, code })
@@ -35,7 +35,7 @@ export default function VerifyEmail() {
                     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, justifyContent: 'center' }}>
                         <Typography>Verification failed.  You can try resending the verify link to your email</Typography>
                         <Button
-                            onClick={() => resendConfirmationEmail.mutateAsync({ userId })}
+                            onClick={() => resendConfirmationEmail.mutateAsync({ userId, email: null })}
                             loading={resendConfirmationEmail.isPending}
                         >
                             Resend verification email

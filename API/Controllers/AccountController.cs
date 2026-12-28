@@ -64,6 +64,14 @@ namespace API.DTOs
             return HandleResult(await Mediator.Send(command));
         }
 
+        [AllowAnonymous]
+        [HttpPost("resend-confirmation-email")]
+        public async Task<IActionResult> ResendConfirmationEmail(
+            ResendConfirmationEmail.Command command)
+        {
+            return HandleResult(await Mediator.Send(command));
+        }
+
     }
 
 }

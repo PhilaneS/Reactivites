@@ -22,7 +22,7 @@ export default function LoginFrom() {
 
     const handleResendEmail = async () => {
         try {
-            await resendConfirmationEmail.mutateAsync({ email });
+            await resendConfirmationEmail.mutateAsync({ userId: null, email });
             setNotVerified(false);
         } catch (error) {
             console.log(error);

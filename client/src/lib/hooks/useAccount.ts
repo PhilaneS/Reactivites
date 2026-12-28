@@ -48,8 +48,9 @@ export default function useAccount() {
     });
 
     const resendConfirmationEmail = useMutation({
-        mutationFn: async ({ email }: { email?: string }) => {
-            await aget.post('/resendConfirmationEmail', {
+        mutationFn: async ({ userId, email }: { userId: string | null, email: string | null }) => {
+            await aget.post('/account/resend-confirmation-email', {
+                userId,
                 email
             });
         },
