@@ -35,7 +35,7 @@ export default function RegisterSuccess({ email }: Props) {
             <Button fullWidth component={Link} to='/login'>
                 Go to login
             </Button>
-            <Button disabled fullWidth onClick={() => resendConfirmationEmail.mutate({ email })}>
+            <Button disabled fullWidth onClick={() => resendConfirmationEmail.mutate({ email, userId: null })}>
                 Re-send confirmation email
             </Button>
         </Paper>
